@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-// ---------- Business rules (kept in one place so they are easy to change) ----------
+// ---------- Business rules ----------
 const LIMITS = {
   amount: { min: 10000, max: 100000000, label: "Loan amount" },
   rate: { min: 0.1, max: 40, label: "Interest rate" },
@@ -13,8 +13,7 @@ const inr = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
-// ---------- Pure calculation (easy to unit test) ----------
-// EMI = P * r * (1+r)^n / ((1+r)^n - 1), r = annual rate / 12 / 100
+// ---------- calculation  ----------
 export function calculateEMI(principal, annualRate, months) {
   const r = annualRate / 12 / 100;
   if (r === 0) return principal / months;
@@ -239,7 +238,7 @@ function Row({ k, v, bold, highlight }) {
   );
 }
 
-// ---------- Styles (inline hex, no dependencies, runs anywhere) ----------
+// ---------- Styles ----------
 const S = {
   page: { minHeight: "100vh", background: "#F3F7FB", padding: "32px 16px", fontFamily: "'Segoe UI', system-ui, sans-serif", color: "#0F2A43" },
   card: { maxWidth: 880, margin: "0 auto", background: "#FFFFFF", borderRadius: 16, padding: "32px 28px", boxShadow: "0 8px 30px rgba(15,42,67,0.08)" },
